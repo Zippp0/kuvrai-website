@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuvrAI | AI Document Review for Business</title>
+
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/kuvrai.css">
+
+</head>
+
+<body>
+<div class="page">
+
+<header class="header">
+
+    <div>
+        <a href="/" class="brand">
+            <div class="logo">
+                <span class="kuvr">Kuvr</span><span class="ai">AI</span>
+            </div>
+
+            <div class="tagline">
+                Private AI for your business documents
+            </div>
+        </a>
+    </div>
+
+
+
+</header>
+
+<main>
+
+<section class="hero">
+
+    <h1>
+        Private <span class="hero-ai">AI</span> for your business documents
+    </h1>
+
+    <p class="marketing-text">
+        KuvrAI helps review contracts, financial statements, policies,
+        operational documents and business correspondence—highlighting risks,
+        gaps and key points before they become problems, without sending them
+        to cloud AI services.
+    </p>
+
+</section>
+
+
+
+   <section class="section" id="demo">
+
+    <h2>Demo</h2>
+
+    <p class="marketing-text">
+        Try KuvrAI with a live demonstration system. The demo button checks
+        platform availability before opening the review application.
+    </p>
+
+    <div class="hero-button-row">
+        <button class="primary-button" id="demoButton">
+            Try the Live Demo
+        </button>
+    </div>
+
+    <p id="demoStatus" class="demo-status"></p>
+
+</section>
+
+
+
+<section class="section" id="features">
+
+
+    <h2>Features</h2>
+
+   <div class="feature-grid">
+        <div class="card feature">
+            <h2>Private AI</h2>
+            <p>Your documents are reviewed using privately hosted AI infrastructure, not public AI chat services.</p>
+        </div>
+
+        <div class="card feature">
+            <h2>Business Documents</h2>
+            <p>Purpose-built for contracts, financial statements, policies, operational documents and business correspondence.</p>
+        </div>
+
+        <div class="card feature">
+            <h2>Fast Review</h2>
+            <p>Receive a structured first-pass review in seconds, highlighting risks, obligations and key findings.</p>
+        </div>
+
+        <div class="card feature">
+            <h2>Executive Reports</h2>
+            <p>Every review includes an executive summary, key clauses, red flags and practical recommendations.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="contact">
+    <h2>Contact</h2>
+
+    <p class="marketing-text">
+        To request more information or discuss a pilot system, please email:
+        <a href="mailto:admin@strabollc.com?subject=KuvrAI Pilot Request">
+            admin@strabollc.com
+        </a>.
+    </p>
+</section>
+
+</main>
+
+<footer class="footer">
+
+    KuvrAI Website v1.0.0<br>
+    © 2026 KuvrAI. AI-assisted business document review by Strabo LLC AI Systems.<br>
+    www.kuvrai.com
+
+
+</div>
+
+<script>
+const DEMO_HOST = "https://demo1.ai-strabo.com";
+
+const DEMO_URL = DEMO_HOST;
+const HEALTH_URL = `${DEMO_HOST}/health`;
+
+const demoButton = document.getElementById("demoButton");
+const demoStatus = document.getElementById("demoStatus");
+
+demoButton.addEventListener("click", async () => {
+    demoStatus.textContent = "Checking demo availability...";
+    demoButton.disabled = true;
+
+    try {
+        const response = await fetch(HEALTH_URL, {
+            method: "GET",
+            cache: "no-store"
+        });
+
+        if (response.ok) {
+            window.location.href = DEMO_URL;
+        } else {
+            demoStatus.textContent = "Demo is currently unavailable. Please try again later.";
+            demoButton.disabled = false;
+        }
+    } catch (error) {
+        demoStatus.textContent = "Demo is currently unavailable. Please try again later.";
+        demoButton.disabled = false;
+    }
+});
+</script>
+
+</body>
+
+</html>
